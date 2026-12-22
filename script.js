@@ -256,7 +256,7 @@ function updateCountdown() {
 
 
 /* =====================================================
-   7. MUSIK UNDANGAN
+   7. MUSIK UNDANGAN - ICON SPEAKER ICONS8
    ===================================================== */
 
 function updateMusicButton() {
@@ -266,68 +266,78 @@ function updateMusicButton() {
 
     if (!audio || !button) return;
 
+    const speakerOn =
+        "https://img.icons8.com/?size=100&id=z0WYVuoL1Byn&format=png&color=000000";
+
+    const speakerOff =
+        "https://img.icons8.com/?size=100&id=x0OoJUjQjfaC&format=png&color=000000";
+
     if (audio.paused) {
-        button.innerHTML =
-            '♫ <span>Musik jeda</span>';
+
+        button.innerHTML = `
+            <img
+                src="${speakerOff}"
+                alt="Musik nonaktif"
+                class="music-icon-img">
+        `;
+
+        button.title = "Nyalakan musik";
+        button.setAttribute("aria-label", "Nyalakan musik");
+
     } else {
-        button.innerHTML =
-            '♫ <span>Musik aktif</span>';
+
+        button.innerHTML = `
+            <img
+                src="${speakerOn}"
+                alt="Musik aktif"
+                class="music-icon-img">
+        `;
+
+        button.title = "Matikan musik";
+        button.setAttribute("aria-label", "Matikan musik");
     }
 }
 
 
 function setupMusic() {
-    const audio = document.getElementById("wedding-audio");
-    const musicButton = document.getElementById("music-toggle");
-    const musicIcon = document.getElementById("music-icon");
 
-    if (!audio) return;
+    const audio = getElement("wedding-audio");
+    const button = getElement("music-toggle");
 
-    function updateIcon() {
+    if (!audio || !button) return;
+
+    // Hindari pemasangan event berulang
+    if (button.dataset.musicReady === "true") return;
+
+    button.dataset.musicReady = "true";
+
+    // Perbarui ikon saat musik berubah
+    audio.addEventListener("play", updateMusicButton);
+    audio.addEventListener("pause", updateMusicButton);
+    audio.addEventListener("ended", updateMusicButton);
+
+    // Tombol untuk menyalakan dan mematikan musik
+    button.addEventListener("click", async function () {
+
         if (audio.paused) {
-            if (musicIcon) musicIcon.textContent = "🔇";
-            if (musicButton) musicButton.title = "Nyalakan musik";
-        } else {
-            if (musicIcon) musicIcon.textContent = "🔊";
-            if (musicButton) musicButton.title = "Matikan musik";
-        }
-    }
 
-    // Mencoba memutar musik saat halaman pertama kali dibuka
-    audio.volume = 1;
-    audio.muted = false;
-
-    audio.play()
-        .then(() => {
-            console.log("Musik berhasil diputar otomatis");
-            updateIcon();
-        })
-        .catch((error) => {
-            console.warn("Browser memblokir autoplay:", error);
-            updateIcon();
-        });
-
-    // Tombol speaker untuk mengontrol musik
-    if (musicButton) {
-        musicButton.onclick = async function () {
             try {
-                if (audio.paused) {
-                    await audio.play();
-                } else {
-                    audio.pause();
-                }
+                await audio.play();
             } catch (error) {
-                console.error(error);
+                console.error("Musik gagal diputar:", error);
             }
 
-            updateIcon();
-        };
-    }
+        } else {
 
-    audio.addEventListener("play", updateIcon);
-    audio.addEventListener("pause", updateIcon);
+            audio.pause();
 
-    updateIcon();
+        }
+
+        updateMusicButton();
+    });
+
+    // Tampilkan ikon sesuai kondisi awal
+    updateMusicButton();
 }
 
 /* =====================================================
