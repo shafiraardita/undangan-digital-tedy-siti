@@ -1891,3 +1891,287 @@ img {
         font-size: 42px;
     }
 }
+
+/* INSTAGRAM CONTACT */
+.instagram-contact {
+    margin: 22px auto 25px;
+    text-align: center;
+}
+
+.instagram-contact p {
+    margin: 5px 0;
+    color: #587B98;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+}
+
+.instagram-contact .instagram-description {
+    font-size: 14px;
+    color: #8299AA;
+}
+
+.instagram-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 12px;
+    padding: 10px 20px;
+    border: 1px solid #C9A66B;
+    border-radius: 30px;
+    background: #587B98;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.instagram-link img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+.instagram-link:hover {
+    background: #C9A66B;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #587B9833;
+}
+
+@media (max-width: 480px) {
+    .instagram-contact p {
+        font-size: 15px;
+    }
+
+    .instagram-link {
+        padding: 9px 17px;
+        font-size: 12px;
+    }
+}
+/* LOGO BANK BRI */
+.gift-bank-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px auto 15px;
+}
+
+.gift-bank-logo img {
+    width: 115px;
+    height: 55px;
+    object-fit: contain;
+}
+/* WHATSAPP BRIDE - WEDDING GIFT */
+.bride-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px auto;
+    padding: 10px 22px;
+    border: 1px solid #C9A66B;
+    border-radius: 30px;
+    background: #587B98;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.bride-whatsapp img {
+    width: 20px;
+    height: 20px;
+}
+
+.bride-whatsapp:hover {
+    background: #C9A66B;
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   ADD TO CALENDAR - TOMBOL JADWAL ACARA
+   ===================================================== */
+.calendar-actions {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.calendar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 13px;
+    border: 1px solid var(--blue-dark);
+    border-radius: 24px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-rose), var(--blue-dark));
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.calendar-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px #587b9833;
+}
+
+.calendar-button.download-calendar {
+    color: var(--blue-dark);
+    background: #fbfdff;
+    border-color: var(--border-blue);
+}
+
+/* =====================================================
+   UCAPAN & DOA PERNIKAHAN
+   ===================================================== */
+.wishes {
+    background: linear-gradient(145deg, #f2f8fc, #e4eff7);
+}
+
+.wishes::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(201,166,107,.55);
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.wishes-form {
+    display: grid;
+    gap: 8px;
+    max-width: 390px;
+    margin: 22px auto 28px;
+    text-align: left;
+}
+
+.wishes-form label {
+    margin-top: 5px;
+    color: var(--blue-deep);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.wishes-form input,
+.wishes-form textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border-blue);
+    border-radius: 9px;
+    color: var(--text-main);
+    background: #fbfdff;
+    font-family: var(--sans);
+    font-size: 13px;
+    outline: none;
+}
+
+.wishes-form input:focus,
+.wishes-form textarea:focus {
+    border-color: var(--blue-dark);
+    box-shadow: 0 0 0 3px #c5d2e044;
+}
+
+.wishes-form textarea {
+    resize: vertical;
+}
+
+.wishes-status {
+    min-height: 20px;
+    color: var(--blue-dark);
+    font-size: 11px;
+    text-align: center;
+}
+
+.wishes-list-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 0 12px;
+    text-align: left;
+}
+
+.wishes-list-heading h3 {
+    color: var(--blue-deep);
+    font: 500 23px var(--serif);
+}
+
+.wishes-list-heading span {
+    color: var(--text-soft);
+    font-size: 10px;
+}
+
+.wishes-list {
+    display: grid;
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 2px 3px 8px;
+    text-align: left;
+}
+
+.wish-card {
+    padding: 14px 15px;
+    border: 1px solid rgba(201,166,107,.35);
+    border-radius: 12px;
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 4px 13px #789bb81c;
+}
+
+.wish-card h4 {
+    margin-bottom: 4px;
+    color: var(--blue-deep);
+    font: 600 17px var(--serif);
+}
+
+.wish-card p {
+    color: var(--text-main);
+    font-size: 12px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.wish-card small {
+    display: block;
+    margin-top: 7px;
+    color: var(--text-soft);
+    font-size: 9px;
+}
+
+.wishes-empty {
+    padding: 16px;
+    border: 1px dashed var(--border-blue);
+    border-radius: 10px;
+    color: var(--text-soft);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Enam menu navigasi tetap ringkas di layar ponsel */
+.bottom-nav .nav-item {
+    min-width: 0;
+}
+
+@media (max-width: 380px) {
+    .bottom-nav .nav-item small {
+        font-size: 8px;
+    }
+    .bottom-nav .nav-item img {
+        width: 19px;
+        height: 19px;
+    }
+}

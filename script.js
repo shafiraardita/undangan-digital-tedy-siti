@@ -1,14 +1,5 @@
 /* =====================================================
-   UNDANGAN PERNIKAHAN TEDY WAHYUDI & SITI HAMIMAH
-
-   FITUR:
-   1. Informasi pengantin
-   2. Nama tamu dari URL
-   3. Countdown pernikahan
-   4. Musik undangan
-   5. Animasi pembukaan undangan
-   6. Navigasi bawah
-   7. Form RSVP Google Spreadsheet
+   UNDANGAN PERNIKAHAN TEDDY WAHYUDI & SITI HAMIMAH
    ===================================================== */
 
 
@@ -17,30 +8,33 @@
    ===================================================== */
 
 const WEDDING = {
-    groom: "Tedy Wahyudi",
-    groomParents: "Putra dari Bapak XXX dan Ibu XXX",
+    groom: "Teddy Wahyudi",
+    groomParents: "Putra dari Bapak Erikas Wanira dan Ibu Asih",
 
     bride: "Siti Hamimah",
-    brideParents: "Putri dari Bapak YYY dan Ibu YYY",
+    brideParents: "Putri dari Bapak Santa dan Ibu Darti",
 
-    date: "Minggu, 3 Januari 2027",
+    date: "Sabtu, 2 Januari 2027",
 
-    isoDate: "2027-01-03T10:00:00+07:00",
+    // Countdown menuju resepsi
+    isoDate: "2027-01-02T08:00:00+07:00",
 
     holyMatrimony: {
-        venue: "[Isi lokasi akad nikah]",
-        time: "[Isi waktu]",
-        map: ""
+        date: "Jumat, 1 Januari 2027",
+        venue: "Kp. Candali Kampung Anyar RT 04/RW 01 Desa Candali",
+        time: "08.00 WIB",
+        map: "https://www.google.com/maps/search/?api=1&query=Kp.+Candali+Kampung+Anyar+RT+04+RW+01+Desa+Candali"
     },
 
     luncheon: {
-        venue: "[Isi lokasi resepsi]",
-        time: "[Isi waktu]",
-        map: ""
+        date: "Sabtu, 2 Januari 2027",
+        venue: "Kp. Candali Kampung Anyar RT 04/RW 01 Desa Candali",
+        time: "08.00 WIB",
+        map: "https://www.google.com/maps/search/?api=1&query=Kp.+Candali+Kampung+Anyar+RT+04+RW+01+Desa+Candali"
     },
 
-    // Masukkan URL Web App Google Apps Script
-    appsScriptUrl: "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE"
+    // URL Web App Google Apps Script 
+    appsScriptUrl: "https://script.google.com/macros/s/AKfycbx0ANHGmN8u0HuB4GC9Ap-PAB1eHvmSoJ0I97eVaj41W9PXiSW7USjL6CiAQUrAWiFY/exec"
 };
 
 
@@ -51,7 +45,6 @@ const WEDDING = {
 function getElement(id) {
     return document.getElementById(id);
 }
-
 
 function setText(id, value) {
     const element = getElement(id);
@@ -98,72 +91,11 @@ function applyWeddingDetails() {
         "closing-couple",
         WEDDING.groom + " & " + WEDDING.bride
     );
-
-    setText(
-        "holy-time",
-        "Pukul " + WEDDING.holyMatrimony.time
-    );
-
-    setText(
-        "holy-venue",
-        WEDDING.holyMatrimony.venue
-    );
-
-    setText(
-        "lunch-time",
-        "Pukul " + WEDDING.luncheon.time
-    );
-
-    setText(
-        "lunch-venue",
-        WEDDING.luncheon.venue
-    );
-
-    setMapLink(
-        "holy-map",
-        WEDDING.holyMatrimony.map
-    );
-
-    setMapLink(
-        "lunch-map",
-        WEDDING.luncheon.map
-    );
 }
 
 
 /* =====================================================
-   4. LINK GOOGLE MAPS
-   ===================================================== */
-
-function setMapLink(id, url) {
-
-    const link = getElement(id);
-
-    if (!link) return;
-
-    if (
-        typeof url === "string" &&
-        /^https:\/\/\S+/i.test(url)
-    ) {
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-        link.removeAttribute("aria-disabled");
-
-    } else {
-        link.href = "#";
-
-        link.setAttribute(
-            "aria-disabled",
-            "true"
-        );
-    }
-}
-
-
-/* =====================================================
-   5. NAMA TAMU DARI URL
+   4. NAMA TAMU DARI URL
    Contoh:
    domain.com/?to=Shafira%20dan%20Partner
    ===================================================== */
@@ -185,21 +117,11 @@ function setGuestName() {
 
     // Tampilkan nama pada halaman pembuka
     setText("guest-name", cleanName);
-
-    // Isi otomatis nama pada formulir RSVP
-    const rsvpName = getElement("rsvp-name");
-
-    if (
-        rsvpName &&
-        cleanName !== "Tamu Undangan"
-    ) {
-        rsvpName.value = cleanName;
-    }
 }
 
 
 /* =====================================================
-   6. COUNTDOWN PERNIKAHAN
+   5. COUNTDOWN PERNIKAHAN
    ===================================================== */
 
 function updateCountdown() {
@@ -256,7 +178,7 @@ function updateCountdown() {
 
 
 /* =====================================================
-   7. MUSIK UNDANGAN - ICON SPEAKER ICONS8
+   6. MUSIK UNDANGAN
    ===================================================== */
 
 function updateMusicButton() {
@@ -272,26 +194,24 @@ function updateMusicButton() {
     const speakerOff =
         "https://img.icons8.com/?size=100&id=x0OoJUjQjfaC&format=png&color=000000";
 
+    const icon = getElement("music-icon");
+
     if (audio.paused) {
 
-        button.innerHTML = `
-            <img
-                src="${speakerOff}"
-                alt="Musik nonaktif"
-                class="music-icon-img">
-        `;
+        if (icon) {
+            icon.src = speakerOff;
+            icon.alt = "Musik nonaktif";
+        }
 
         button.title = "Nyalakan musik";
         button.setAttribute("aria-label", "Nyalakan musik");
 
     } else {
 
-        button.innerHTML = `
-            <img
-                src="${speakerOn}"
-                alt="Musik aktif"
-                class="music-icon-img">
-        `;
+        if (icon) {
+            icon.src = speakerOn;
+            icon.alt = "Musik aktif";
+        }
 
         button.title = "Matikan musik";
         button.setAttribute("aria-label", "Matikan musik");
@@ -306,17 +226,14 @@ function setupMusic() {
 
     if (!audio || !button) return;
 
-    // Hindari pemasangan event berulang
     if (button.dataset.musicReady === "true") return;
 
     button.dataset.musicReady = "true";
 
-    // Perbarui ikon saat musik berubah
     audio.addEventListener("play", updateMusicButton);
     audio.addEventListener("pause", updateMusicButton);
     audio.addEventListener("ended", updateMusicButton);
 
-    // Tombol untuk menyalakan dan mematikan musik
     button.addEventListener("click", async function () {
 
         if (audio.paused) {
@@ -336,19 +253,21 @@ function setupMusic() {
         updateMusicButton();
     });
 
-    // Tampilkan ikon sesuai kondisi awal
     updateMusicButton();
 }
 
-/* =====================================================
-   8. MEMBUKA UNDANGAN
-   ===================================================== */
 
+/* =====================================================
+   7. MEMBUKA UNDANGAN
+   ===================================================== */
 
 function setupOpening() {
 
     const button = getElement("open-invitation");
-    const intro = getElement("intro");
+
+    // ID halaman pembuka di HTML adalah "home"
+    const intro = getElement("home");
+
     const invitation = getElement("invitation");
     const navigation = document.querySelector(".bottom-nav");
     const audio = getElement("wedding-audio");
@@ -363,7 +282,7 @@ function setupOpening() {
 
         if (button.disabled) return;
 
-        // Buka animasi halaman intro
+        // Animasi halaman intro
         if (intro) {
             intro.classList.add("opened");
         }
@@ -380,8 +299,9 @@ function setupOpening() {
             navigation.classList.add("visible");
         }
 
-        // LANGSUNG PUTAR MUSIK SAAT TOMBOL DIKLIK
+        // Putar musik setelah tombol diklik
         if (audio) {
+
             audio.volume = 0.8;
 
             try {
@@ -393,12 +313,11 @@ function setupOpening() {
             }
         }
 
-        // Scroll ke bagian mempelai
+        // Scroll menuju bagian mempelai
         setTimeout(function () {
 
             const couple =
-                getElement("mempelai") ||
-                document.querySelector(".couple");
+                getElement("mempelai");
 
             if (couple) {
                 couple.scrollIntoView({
@@ -412,8 +331,9 @@ function setupOpening() {
     });
 }
 
+
 /* =====================================================
-   9. NAVIGASI BAWAH
+   8. NAVIGASI BAWAH
    ===================================================== */
 
 function setupNavigation() {
@@ -424,30 +344,27 @@ function setupNavigation() {
 
     navItems.forEach(function (item) {
 
-        item.addEventListener(
-            "click",
-            function (event) {
+        item.addEventListener("click", function (event) {
 
-                const targetId = item.dataset.target;
+            const targetId = item.dataset.target;
 
-                if (!targetId) return;
+            if (!targetId) return;
 
-                const target = getElement(targetId);
+            const target = getElement(targetId);
 
-                if (!target) return;
+            if (!target) return;
 
-                event.preventDefault();
+            event.preventDefault();
 
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }
-        );
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
     });
 
 
-    // Mengubah menu aktif sesuai halaman yang terlihat
+    // Mengubah menu aktif sesuai bagian yang terlihat
     if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
@@ -493,137 +410,397 @@ function setupNavigation() {
 
 
 /* =====================================================
-   10. FORM RSVP
+   9. ADD TO CALENDAR
+   Durasi masing-masing acara: 2 jam.
+   Zona waktu: WIB.
    ===================================================== */
 
-function setupRSVP() {
+const CALENDAR_EVENTS = {
 
-    const form = getElement("rsvp-form");
+    akad: {
+        title: "Akad Nikah - Teddy & Siti",
+        start: "2027-01-01T08:00:00+07:00",
+        end: "2027-01-01T10:00:00+07:00",
+        location: "Kp. Candali Kampung Anyar RT 04/RW 01, Desa Candali"
+    },
 
-    if (!form) return;
+    resepsi: {
+        title: "Resepsi Pernikahan - Teddy & Siti",
+        start: "2027-01-02T08:00:00+07:00",
+        end: "2027-01-02T10:00:00+07:00",
+        location: "Kp. Candali Kampung Anyar RT 04/RW 01, Desa Candali"
+    }
 
-    // Mencegah event submit terpasang dua kali
-    if (form.dataset.rsvpReady === "true") return;
+};
 
-    form.dataset.rsvpReady = "true";
 
-    form.addEventListener(
-        "submit",
-        async function (event) {
+function toCalendarUtc(value) {
 
-            event.preventDefault();
+    return new Date(value)
+        .toISOString()
+        .replace(/[-:]/g, "")
+        .replace(/\.\d{3}/, "");
+}
 
-            const message = getElement("rsvp-message");
 
-            const button = form.querySelector(
-                'button[type="submit"]'
+function setupAddToCalendar() {
+
+    // Tombol Google Calendar
+    document.querySelectorAll(".google-calendar").forEach(function (link) {
+
+        const event = CALENDAR_EVENTS[link.dataset.calendar];
+
+        if (!event) return;
+
+        const params = new URLSearchParams({
+
+            action: "TEMPLATE",
+
+            text: event.title,
+
+            dates:
+                toCalendarUtc(event.start) +
+                "/" +
+                toCalendarUtc(event.end),
+
+            details:
+                "Kami mengundang Anda untuk menghadiri acara pernikahan Teddy Wahyudi & Siti Hamimah.",
+
+            location: event.location,
+
+            ctz: "Asia/Jakarta"
+
+        });
+
+        link.href =
+            "https://calendar.google.com/calendar/render?" +
+            params.toString();
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+    });
+
+
+    // Tombol unduh file kalender
+    document.querySelectorAll(".download-calendar").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const event = CALENDAR_EVENTS[button.dataset.calendar];
+
+            if (!event) return;
+
+            const ics = [
+
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Teddy dan Siti//Wedding Invitation//ID",
+                "CALSCALE:GREGORIAN",
+
+                "BEGIN:VEVENT",
+
+                "UID:" +
+                    button.dataset.calendar +
+                    "-teddy-siti-202701@wedding",
+
+                "DTSTAMP:" +
+                    toCalendarUtc(new Date().toISOString()),
+
+                "DTSTART:" + toCalendarUtc(event.start),
+
+                "DTEND:" + toCalendarUtc(event.end),
+
+                "SUMMARY:" + event.title,
+
+                "LOCATION:" +
+                    event.location.replace(/,/g, "\\,"),
+
+                "DESCRIPTION:Undangan pernikahan Teddy Wahyudi dan Siti Hamimah.",
+
+                "END:VEVENT",
+                "END:VCALENDAR"
+
+            ].join("\r\n");
+
+
+            const blob = new Blob(
+                [ics],
+                { type: "text/calendar;charset=utf-8" }
             );
 
-            const payload = {
+            const url = URL.createObjectURL(blob);
 
-                name:
-                    getElement("rsvp-name")?.value.trim() || "",
+            const a = document.createElement("a");
 
-                attendance:
-                    getElement("attendance")?.value || "",
+            a.href = url;
 
-                pax:
-                    getElement("pax")?.value || "1",
+            a.download =
+                "jadwal-" +
+                button.dataset.calendar +
+                "-teddy-siti.ics";
 
-                message:
-                    getElement("rsvp-message-text")?.value.trim() || ""
-            };
+            document.body.appendChild(a);
 
+            a.click();
 
-            // Validasi nama dan kehadiran
-            if (
-                !payload.name ||
-                !payload.attendance
-            ) {
+            a.remove();
 
-                if (message) {
-                    message.textContent =
-                        "Mohon lengkapi nama dan konfirmasi kehadiran.";
-                }
+            URL.revokeObjectURL(url);
 
-                return;
-            }
+        });
+    });
+}
 
 
-            // Periksa URL Google Apps Script
-            if (
-                !WEDDING.appsScriptUrl ||
-                WEDDING.appsScriptUrl.includes("PASTE_")
-            ) {
+/* =====================================================
+   10. UCAPAN & DOA PERNIKAHAN
+   GOOGLE SHEETS
+   ===================================================== */
 
-                if (message) {
-                    message.textContent =
-                        "RSVP belum terhubung ke Google Spreadsheet.";
-                }
+function loadWeddingWishes() {
 
-                return;
-            }
+    const list = getElement("wishes-list");
 
+    if (!list) return;
 
-            if (message) {
-                message.textContent =
-                    "Mengirim konfirmasi...";
-            }
+    if (
+        !WEDDING.appsScriptUrl ||
+        WEDDING.appsScriptUrl.includes("PASTE_")
+    ) {
 
-            if (button) {
-                button.disabled = true;
-                button.textContent = "Mengirim...";
-            }
+        list.innerHTML =
+            '<p class="wishes-empty">Ucapan akan tampil setelah Google Sheets dihubungkan.</p>';
 
+        setText("wishes-count", "Belum terhubung");
 
-            try {
-
-                await fetch(
-                    WEDDING.appsScriptUrl,
-                    {
-                        method: "POST",
-
-                        mode: "no-cors",
-
-                        headers: {
-                            "Content-Type":
-                                "application/x-www-form-urlencoded;charset=UTF-8"
-                        },
-
-                        body: new URLSearchParams(
-                            payload
-                        ).toString()
-                    }
-                );
+        return;
+    }
 
 
-                if (message) {
-                    message.textContent =
-                        "Permintaan RSVP telah dikirim. Terima kasih!";
-                }
+    const callbackName = "weddingWishesCallback";
 
-                form.reset();
+    const oldScript = getElement("wishes-loader");
 
-            } catch (error) {
+    if (oldScript) {
+        oldScript.remove();
+    }
 
-                console.error(
-                    "Gagal mengirim RSVP:",
-                    error
-                );
 
-                if (message) {
-                    message.textContent =
-                        "Pengiriman gagal. Silakan coba kembali.";
-                }
+    window[callbackName] = function (response) {
 
-            } finally {
+        if (
+            !response ||
+            response.success !== true ||
+            !Array.isArray(response.wishes)
+        ) {
 
-                if (button) {
-                    button.disabled = false;
-                    button.textContent = "Kirim RSVP";
-                }
-            }
+            list.innerHTML =
+                '<p class="wishes-empty">Ucapan belum dapat dimuat. Silakan muat ulang halaman.</p>';
+
+            setText("wishes-count", "Gagal memuat");
+
+            return;
         }
+
+
+        list.replaceChildren();
+
+        const wishes = response.wishes;
+
+        setText(
+            "wishes-count",
+            wishes.length + " ucapan"
+        );
+
+
+        if (!wishes.length) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "wishes-empty";
+
+            empty.textContent =
+                "Belum ada ucapan. Jadilah yang pertama mengirim doa!";
+
+            list.appendChild(empty);
+
+            return;
+        }
+
+
+        wishes.slice().reverse().forEach(function (wish) {
+
+            const card = document.createElement("article");
+
+            card.className = "wish-card";
+
+            const name = document.createElement("h4");
+
+            name.textContent =
+                wish.name || "Tamu Undangan";
+
+            const message = document.createElement("p");
+
+            message.textContent =
+                wish.message || "";
+
+            const date = document.createElement("small");
+
+            date.textContent =
+                wish.date || "";
+
+            card.append(name, message, date);
+
+            list.appendChild(card);
+
+        });
+    };
+
+
+    const script = document.createElement("script");
+
+    script.id = "wishes-loader";
+
+    script.src =
+        WEDDING.appsScriptUrl +
+        "?action=getWishes&callback=" +
+        callbackName +
+        "&t=" +
+        Date.now();
+
+    script.onerror = function () {
+
+        list.innerHTML =
+            '<p class="wishes-empty">Koneksi ucapan gagal. Silakan coba muat ulang halaman.</p>';
+
+        setText("wishes-count", "Gagal terhubung");
+
+    };
+
+    document.body.appendChild(script);
+}
+
+
+function setupWeddingWishes() {
+
+    const form = getElement("wishes-form");
+
+    if (!form || form.dataset.wishesReady === "true") return;
+
+    form.dataset.wishesReady = "true";
+
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const nameInput = getElement("wishes-name");
+
+        const messageInput = getElement("wishes-message");
+
+        const status = getElement("wishes-status");
+
+        const button = getElement("wishes-submit");
+
+        const name = nameInput.value.trim();
+
+        const message = messageInput.value.trim();
+
+
+        if (!name || !message) {
+
+            status.textContent =
+                "Nama dan ucapan wajib diisi.";
+
+            return;
+        }
+
+
+        if (
+            !WEDDING.appsScriptUrl ||
+            WEDDING.appsScriptUrl.includes("PASTE_")
+        ) {
+
+            status.textContent =
+                "Form ucapan belum terhubung ke Google Sheets.";
+
+            return;
+        }
+
+
+        button.disabled = true;
+
+        button.textContent = "Mengirim...";
+
+        status.textContent = "Mengirim ucapan Anda...";
+
+
+        try {
+
+            await fetch(WEDDING.appsScriptUrl, {
+
+                method: "POST",
+
+                mode: "no-cors",
+
+                headers: {
+                    "Content-Type":
+                        "application/x-www-form-urlencoded;charset=UTF-8"
+                },
+
+                body: new URLSearchParams({
+
+                    type: "wish",
+
+                    name: name,
+
+                    message: message
+
+                }).toString()
+
+            });
+
+
+            form.reset();
+
+            status.textContent =
+                "Terima kasih! Ucapan Anda telah dikirim. Daftar ucapan akan diperbarui.";
+
+
+            window.setTimeout(
+                loadWeddingWishes,
+                1800
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Gagal mengirim ucapan:",
+                error
+            );
+
+            status.textContent =
+                "Ucapan gagal dikirim. Silakan coba kembali.";
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent = "Kirim Ucapan";
+
+        }
+
+    });
+
+
+    // Muat ucapan ketika halaman dibuka
+    loadWeddingWishes();
+
+    // Perbarui daftar ucapan setiap 30 detik
+    window.setInterval(
+        loadWeddingWishes,
+        30000
     );
 }
 
@@ -652,8 +829,11 @@ function initializeWeddingInvitation() {
     // Aktifkan navigasi bawah
     setupNavigation();
 
-    // Aktifkan formulir RSVP
-    setupRSVP();
+    // Aktifkan tombol kalender
+    setupAddToCalendar();
+
+    // Aktifkan formulir ucapan
+    setupWeddingWishes();
 
     // Perbarui countdown setiap detik
     window.setInterval(
@@ -678,4 +858,5 @@ if (document.readyState === "loading") {
 } else {
 
     initializeWeddingInvitation();
+
 }

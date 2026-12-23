@@ -115,7 +115,7 @@
 
                         <div class="portrait-frame">
                             <img
-                                src="assets/bride.jpg"
+                                src="assets/Wedding poses bride.jpg"
                                 alt="Foto mempelai wanita"
                                 class="portrait"
                                 loading="lazy">
@@ -142,7 +142,7 @@
 
                         <div class="portrait-frame">
                             <img
-                                src="assets/groom.jpg"
+                                src="assets/Wedding poses groom.jpg"
                                 alt="Foto mempelai pria"
                                 class="portrait"
                                 loading="lazy">
@@ -176,8 +176,6 @@
                     <h2 class="script-title">
                         Cinta dalam Ridha Allah
                     </h2>
-
-                    <div class="divider">❦</div>
 
                     <p class="arabic" lang="ar" dir="rtl">
                         وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ
@@ -267,6 +265,12 @@
                             Lihat Lokasi ↗
                         </a>
 
+                        <div class="calendar-actions">
+                            <a class="calendar-button google-calendar" data-calendar="akad" href="#">
+                                <span aria-hidden="true">▣</span> Simpan Jadwal Akad
+                            </a>
+                        </div>
+
                     </article>
 
 
@@ -293,6 +297,12 @@
                             rel="noopener">
                             Lihat Lokasi ↗
                         </a>
+
+                        <div class="calendar-actions">
+                            <a class="calendar-button google-calendar" data-calendar="resepsi" href="#">
+                                <span aria-hidden="true">▣</span> Simpan Jadwal Resepsi
+                            </a>
+                        </div>
 
                     </article>
 
@@ -346,15 +356,9 @@
 
                 <div class="section-inner">
 
-                    <p class="eyebrow">
-                        A Token of Love
-                    </p>
-
                     <h2 class="script-title">
                         Wedding Gift
                     </h2>
-
-                    <div class="divider">❦</div>
 
                     <p class="section-copy">
                         Doa dan restu Anda merupakan hadiah terindah
@@ -364,11 +368,11 @@
 
                     <div class="gift-card">
 
-                        <div class="gift-icon">♡</div>
-
-                        <p class="gift-bank">
-                            BANK BRI
-                        </p>
+                        <div class="gift-bank-logo">
+                        <img
+                            src="https://images.seeklogo.com/logo-png/47/3/bank-rakyat-indonesia-logo-png_seeklogo-474339.png"
+                            alt="Logo Bank BRI">
+                        </div>
 
                         <h3 class="gift-owner">
                             Teddy Wahyudi
@@ -384,9 +388,22 @@
                             type="button"
                             class="copy-account-button"
                             id="copy-account">
-                            ♧ Salin Nomor Rekening
+                            Salin Nomor Rekening
                         </button>
+                        <!-- WHATSAPP BRIDE -->
+                        <a
+                            href="https://wa.me/62XXXXXXXXXX"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="bride-whatsapp">
 
+                            <img
+                                src="https://img.icons8.com/color/48/whatsapp.png"
+                                alt="WhatsApp">
+
+                            <span>Hubungi Bride</span>
+
+                        </a>
                         <p
                             class="copy-notification"
                             id="copy-notification"
@@ -402,6 +419,38 @@
                         kebaikan Anda.
                     </p>
 
+                </div>
+            </section>
+
+
+            <!-- UCAPAN DAN DOA PERNIKAHAN -->
+            <section class="wishes page-section" id="ucapan">
+                <div class="section-inner">
+                    <p class="eyebrow">Words of Love</p>
+                    <h2 class="script-title">Ucapan &amp; Doa</h2>
+                    <p class="section-copy">
+                        Kirimkan doa dan ucapan terbaik untuk Teddy &amp; Siti.
+                        Ucapan yang telah dikirim dapat dibaca oleh seluruh tamu.
+                    </p>
+
+                    <form id="wishes-form" class="wishes-form">
+                        <label for="wishes-name">Nama</label>
+                        <input id="wishes-name" name="name" type="text" maxlength="80" placeholder="Tuliskan nama Anda" required>
+
+                        <label for="wishes-message">Ucapan &amp; doa</label>
+                        <textarea id="wishes-message" name="message" rows="4" maxlength="500" placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..." required></textarea>
+
+                        <button class="submit-button" type="submit" id="wishes-submit">Kirim Ucapan</button>
+                        <p id="wishes-status" class="wishes-status" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="wishes-list-heading">
+                        <h3>Doa &amp; Ucapan dari Tamu</h3>
+                        <span id="wishes-count">Memuat ucapan...</span>
+                    </div>
+                    <div id="wishes-list" class="wishes-list" aria-live="polite">
+                        <p class="wishes-empty">Memuat ucapan...</p>
+                    </div>
                 </div>
             </section>
 
@@ -443,11 +492,8 @@
                 </div>
             </section>
 
-
-           <!-- FOOTER CREDIT -->
+<!-- FOOTER CREDIT -->
 <footer class="website-credit">
-
-    <div class="credit-ornament">❦</div>
 
     <p class="credit-label">CRAFTED WITH LOVE</p>
 
@@ -462,6 +508,31 @@
     <p class="credit-subtitle">
         DIGITAL WEDDING INVITATION
     </p>
+
+    <!-- INSTAGRAM CONTACT -->
+    <div class="instagram-contact">
+
+        <p>Ingin membuat undangan digital seperti ini?</p>
+
+        <p class="instagram-description">
+            Hubungi kami untuk informasi dan pemesanan.
+        </p>
+
+        <a
+            href="https://www.instagram.com/shafiraardita_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-link">
+
+            <img
+                src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new.png"
+                alt="Instagram">
+
+            <span>@shafiraardita_</span>
+
+        </a>
+
+    </div>
 
     <div class="credit-line">
         <span></span>
@@ -492,7 +563,7 @@
     <!-- BRIDE -->
     <a href="#mempelai" data-target="mempelai" class="nav-item">
         <img
-            src="https://img.icons8.com/?size=100&id=amqAcUG3dYLf&format=png&color=000000"
+            src="https://img.icons8.com/?size=100&id=1617&format=png&color=000000"
             alt="Bride">
         <small>Bride</small>
     </a>
@@ -519,6 +590,15 @@
             src="https://img.icons8.com/?size=100&id=338&format=png&color=000000"
             alt="Gift">
         <small>Gift</small>
+    </a>
+
+
+    <!-- UCAPAN -->
+    <a href="#ucapan" data-target="ucapan" class="nav-item">
+        <img
+            src="https://img.icons8.com/?size=100&id=41462&format=png&color=000000"
+            alt="Ucapan">
+        <small>Ucapan</small>
     </a>
 
 </nav>
