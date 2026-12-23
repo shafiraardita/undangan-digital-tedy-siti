@@ -497,7 +497,7 @@ img {
 .couple {
     background:
         linear-gradient(#f3f8fcdd, #f3f8fcdd),
-        url("assets/verse.jpeg")
+        url("assets/2.jpeg")
         center / cover no-repeat;
 }
 
@@ -703,7 +703,7 @@ img {
 .event-date {
     margin: 15px 0 20px;
 
-    color: var(--blue-dark);
+    color: #edc2d0;
 
     font-size: 11px;
     font-weight: 700;
@@ -1550,7 +1550,7 @@ img {
     letter-spacing: 2px;
     text-transform: uppercase;
 
-    color: #788fa4;
+    color: #ffffff;
 }
 
 @media (max-width: 480px) {
@@ -1900,14 +1900,14 @@ img {
 
 .instagram-contact p {
     margin: 5px 0;
-    color: #587B98;
+    color: #19405e;
     font-family: 'Cormorant Garamond', serif;
     font-size: 17px;
 }
 
 .instagram-contact .instagram-description {
     font-size: 14px;
-    color: #8299AA;
+    color: #19405e;
 }
 
 .instagram-link {
@@ -1917,7 +1917,7 @@ img {
     gap: 9px;
     margin-top: 12px;
     padding: 10px 20px;
-    border: 1px solid #C9A66B;
+    border: 1px solid #9d9079;
     border-radius: 30px;
     background: #587B98;
     color: #ffffff;
@@ -1933,9 +1933,11 @@ img {
     height: 19px;
     object-fit: contain;
 }
-
+.instagram-link span {
+    color: #ffffff !important;
+}
 .instagram-link:hover {
-    background: #C9A66B;
+    background: #9d9079;
     color: #ffffff;
     transform: translateY(-3px);
     box-shadow: 0 5px 15px #587B9833;
@@ -2171,6 +2173,109 @@ img {
         font-size: 8px;
     }
     .bottom-nav .nav-item img {
+        width: 19px;
+        height: 19px;
+    }
+}
+/* GALERI: 2 FOTO ATAS, 1 FOTO BAWAH TENGAH */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* Foto ketiga berada di tengah baris bawah */
+.gallery-grid img:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .gallery-grid {
+        gap: 12px;
+    }
+
+    .gallery-grid img:nth-child(3) {
+        width: 75%;
+    }
+}
+
+/* TOMBOL LOKASI DAN KALENDER */
+.map-link,
+.calendar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.map-link img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.calendar-button img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+}
+
+.calendar-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.map-link span,
+.calendar-button span {
+    display: inline-block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .map-link,
+    .calendar-button {
+        gap: 7px;
+    }
+
+    .map-link img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .calendar-button img {
+        width: 19px;
+        height: 19px;
+    }
+}
+
+/* IKON LOKASI DAN KALENDER BERWARNA PUTIH */
+.map-link img,
+.calendar-button img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* Posisi ikon dan teks */
+.map-link,
+.calendar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .map-link img,
+    .calendar-button img {
         width: 19px;
         height: 19px;
     }
